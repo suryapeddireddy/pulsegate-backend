@@ -1,0 +1,33 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# Prisma generated client / local SQLite DBs (if any)
+prisma/generated/
+*.db
+*.db-journal
+
+# Build & test coverage outputs
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Runtime & OS caches
+.cache/
+.DS_Store
+Thumbs.db
+
+# IDE & editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
