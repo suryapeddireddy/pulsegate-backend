@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "neon": {
+      "computedHash": "29a13edc20351bf3686880e73601b4912f8f9d33ae5786c4a8413a834c93017f",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:65dc855c58f162f818f14d1659d3bf4bfd0596310226e4d665e80387c936f386"
+    },
+    "neon-ai-gateway": {
+      "computedHash": "5124cb9f0ca1417f1b185504f854360570ce2e75ad38a29615a06e66884d6dd1",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:af782bf0c85fa3df2cc54933c3312c8963dc805ede6ad7c2367c91ee80e9e0f1"
+    },
+    "neon-auth": {
+      "computedHash": "749fbef2e05b37f70c4a4996eec3fdcfc7aa61efe434aaa2fc7362d54565381a",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:42fc58a1914ad23a578cae153f0f3c16509240e49d934ba35da78a77ce09400d"
+    },
+    "neon-functions": {
+      "computedHash": "41982ba512af4c541217b9d93ac107fa940eb485d31f88ded9cebef01a004c65",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:09d5cda89f3858b61dae228f8046ba48764826efbc022842cd6464676db85f7f"
+    },
+    "neon-object-storage": {
+      "computedHash": "257069dffd0080b5265b9d3d2162d3e45d6581bd26d25449d8de05bb7a2ac687",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:45da029d33f4dd3e2775232d44f831e433fb641e27e9f00c9091a86cd1410d6f"
+    },
+    "neon-postgres": {
+      "computedHash": "fed7835b00369c12095a3c47ed7b5e69a2de389b4cb6fc8e2009f3cf67075183",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:ce249968bed845a4e09ca0f516737723686bb39174d3e92e58f92e41678cd8d8"
+    },
+    "neon-realtime": {
+      "computedHash": "4fb778dc11355c05f5df8f0410ea0457e4174a3e65ec6262dd07c3787e1440f1",
+      "source": "neon.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://neon.com",
+      "wellKnownDigest": "sha256:09ca758fb8b843f689dcc1ce56d96e1110b81dc31c21d744d718b4782fcd1427"
+    }
+  },
+  "version": 2
+}
