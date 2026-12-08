@@ -1,11 +1,12 @@
 # Pulsegate backend
 
-Express API wired to Neon Postgres, Managed Auth, AI Gateway, Functions, and Realtime.
+Express API wired to Neon Postgres, Managed Auth, AI Gateway, Functions, Realtime, and Upstash Redis.
 
 ## Requirements
 
 - Node.js 20.19 or newer
 - Neon project credentials in the ignored `.env` file
+- Upstash Redis REST URL and token in the ignored `.env` file
 
 The Neon CLI generates the service variables:
 
