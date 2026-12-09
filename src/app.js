@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireUser } from "./services/auth.js";
 import { pool } from "./services/database.js";
 import { checkRealtime } from "./services/realtime.js";
+import linkRoutes from "./routes/linkRoutes.js";
 
 const app = express();
 const aiGatewayBaseUrl = process.env.NEON_AI_GATEWAY_BASE_URL;
@@ -138,12 +139,26 @@ app.get("/api/realtime/health", async (_req, res, next) => {
   }
 });
 
+app.use(linkRoutes);
+
 app.use((error, _req, res, _next) => {
   console.error("API request failed:", error);
   if (res.headersSent) {
     return;
   }
-  res.status(502).json({ error: "Upstream service request failed" });
+
+  if (error.code === "P2002") {
+    res.status(409).json({ error: "A link with this code already exists" });
+    return;
+  }
+
+  const statusCode = Number.isInteger(error.statusCode)
+    ? error.statusCode
+    : Number.isInteger(error.status) && error.status >= 400 && error.status < 500
+      ? error.status
+      : 500;
+  const message = statusCode < 500 ? error.message : "Internal server error";
+  res.status(statusCode).json({ error: message });
 });
 
 export default app;

@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ApiKey {
+  id        Int         @id @default(autoincrement())
+  name      String
+  keyHash   String      @unique
+  isActive  Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  links     ShortLink[]
+}
+
+model ShortLink {
+  id          BigInt       @id @default(autoincrement())
+  code        String       @unique
+  originalUrl String
+  isActive    Boolean      @default(true)
+  expiresAt   DateTime?
+  totalClicks Int          @default(0)
+  apiKeyId    Int?
+  apiKey      ApiKey?      @relation(fields: [apiKeyId], references: [id], onDelete: SetNull)
+  clickEvents ClickEvent[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([apiKeyId])
+}
+
+model ClickEvent {
+  id        BigInt    @id @default(autoincrement())
+  linkId    BigInt
+  clickedAt DateTime  @default(now())
+  ipAddress String?
+  userAgent String?
+  referrer  String?
+  link      ShortLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([linkId, clickedAt])
+}

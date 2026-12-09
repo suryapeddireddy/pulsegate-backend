@@ -39,3 +39,17 @@ The server listens on `PORT` (3000 by default).
 For browser sign-in, use `NEON_AUTH_BASE_URL` with `@neon/neon-js/auth` in the client and send its session token as `Authorization: Bearer <token>` to protected API routes. The auth, AI Gateway, and Realtime secrets must remain server-side.
 
 AI Gateway model calls require prepaid credits on the Neon account. `/api/ai/models` is a no-inference check and does not incur model usage.
+
+## Short links (Phase 1)
+
+- `POST /api/v1/links` creates a short link. Send `originalUrl`, and optionally `customAlias` and an ISO `expiresAt`.
+- `GET /:code` records a click and redirects to the original URL.
+- `GET /api/v1/links/:code/stats` returns link metadata and the 20 most recent clicks.
+- `PATCH /api/v1/links/:code/deactivate` deactivates the link.
+
+The Prisma schema is in `prisma/schema.prisma`. With `DATABASE_URL` set in `.env`, sync and generate the client with:
+
+```powershell
+npx prisma@7 db push
+npx prisma@7 generate
+```
